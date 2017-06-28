@@ -61,35 +61,40 @@ The main component in either cases will check the correctness of the format of t
   
 ## Datasource Wrapper Modules  
 The wrapper has available for now 5 modules which allow the user to connect to the particular data source or database and it is implemented by an interface. The module mainly gets the connection parameters, retrieves, and transforms the retrieved data and then return the output in a specific JSON format. The available datasource modules are:  
+
+* **excel-datasource** : is used to connect and extract data from a Excel sheet. Require the parameters: 
+    * **file** : url/path of the Excel sheet,
+    * **sheet number** : page of the Excel sheet,
+    * **password** : (optional) in case the Excel file is password protected,
+    * **cells_series** : comma separated list or rage of columns or rows that represent the set or the single cell/s that describe a series of data (e.g.  "1;A" means my dataset is in the column "A" with its name in the row "1" ; "A;2" means my dataset is in the row "2" with its name in the column "A"; "1;A,C-F" means i have 5 dataset in the columns "A" and from "C" to "F" with their names in the row "1"; "A;2,6-4" means i have 4 dataset in the rows "2" and from row 6 to 4, so "2", "6", "5", "4", with their names in the column "A"). Each serie names specified will be available as kpi fields.
+    * **cells_values** : is a range that indicate where are the data for each series (e.g. "2-4" means all the data for each serie, supposed to be specified in columns, can be found from the row "2" to "4"; "4" means there is only one value in the row "4" for all the series).
+
 * **mysql-datasource** : is used to connect to a datasource of type MySQL. Require the parameters:  
-host : used to specify the Port Number
-    * **port** : used to specify the Port Number
-    * **database** : used to specify the Name of Database
-    * **username** : used to specify the Datasource Username
-    * **password** : (OPTIONAL) used to specify the Datasource Password
-    * **query** :  a SELECT query which may require a parameter from the user. In such a case it will be available in the widget.  
-* **excel-datasource** : is used to connect and extract data from a Excel sheet  
-    * **file** : url/path of the Excel sheet.
-    * **sheet number**
-    * **password** : (optional) in case the Excel file is password protected.
-    * **cells_series** : comma separated list or rage of columns or rows that represent the set or the single cell/s that describe a series of data (e.g.  A means my dataset is in the column A; 2 means my dataset is in the row 2; “A,B,C” means i have 3 dataset in the columns from A to C; “2,3,4” means i have 3 dataset in the rows from 2 to 4). Each cell specified will be available as kpi fields. Evaluate the possibility to specify also an alias.
-    * **cells_values** : is a range that indicate where are the data for each series (e.g. “2-4” means all the data for each set, supposed to be specified in columns, can be found from the row 2 to 4; 4 means there is only one value in the row 4 for all the series).  
+    * **host** : used to specify the Host,
+    * **port** : used to specify the Port Number,
+    * **database** : used to specify the Name of Database,
+    * **username** : used to specify the Database Username,
+    * **password** : used to specify the Database Password,
+    * **query** : used to specify the SELECT query to perform. Each SELECT name specified will be available as kpi fields.
+
 * **mssqlserver-datasource** : is used to connect to a datasource of type Microsoft SQL Server and requires the parameters:
-    * **host**
-    * **port**
-    * **database**
-    * **username**
-    * **password**
-    * **query** :  have to be used by the KPIs associated to this datasource and the columns specified in the SELECT will be available as kpi field alias value. The query may require a parameter from the user. In such a case it will be available in the widget  
+    * **host** : used to specify the Host,
+    * **port** : used to specify the Port Number,
+    * **database** : used to specify the Name of Database,
+    * **username** : used to specify the Database Username,
+    * **password** : used to specify the Database Password,
+    * **query** : used to specify the SELECT query to perform. Each SELECT name specified will be available as kpi fields.
+  
 * **triplestore-datasource** : is used to connect data from a Triple Store exposing query endpoint. Requires the parameters:
-    * **endpoint** : url of the triplestore query service
-    * **sparql_query** : have to be used by the KPIs associated to this datasource and the columns specified in the SELECT will be available as kpi field alias value
+    * **endpoint** : url of the triplestore query service,
+    * **sparql_query** : used to specify the SELECT query to perform. Each SELECT name specified will be available as kpi fields.
+
 * **rest-datasource** : is used to get data from a REST service. Parameters to be set are:  
-    * **endpoint** : url of the REST service
-    * **method** : POST/GET
-    * **requestedContentType** : 'application/x-www-form-urlencoded'
-    * **querystring** : ?param1=val&param2=val&param2
-    * **postData** : (OPTIONAL) data to post  
+    * **endpoint** : url of the REST service,
+    * **method** : POST/GET,
+    * **requestedContentType** : e.g. "application/x-www-form-urlencoded",
+    * **querystring** : e.g. "?param1=val&param2=val&param2",
+    * **postData** : (OPTIONAL) data to post,
+    * **additionalHeaders** : (OPTIONAL) Additional headers to append to the request, separated by "\n" (e.g. "Accept: application/json\nAuthorization: Basic YTphQGE=")
 
-The main component also in this case will check the correctness of the format of the module output.
-
+The DataSource Wrapper will check the correctness of the format of the module output once it has been returned.
