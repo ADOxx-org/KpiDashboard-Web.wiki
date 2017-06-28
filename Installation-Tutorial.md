@@ -1,7 +1,7 @@
-Here, we try to explain how the dashboard can be imported and deployed.  
+Here, we try to explain how the dashboard can be deployed for testing and used.  
 
 **Requirements**      
-**1**. Eclipse IDE with a web application server installed (e.g. JBoss Tomcat web server) 
+**1**. Eclipse IDE with an application server installed (e.g. JBoss Tomcat web server) 
 ***
     I. Eclipse IDE
 1. Import of the Dashboard war file and create new Dashboard project in eclipse.
@@ -16,7 +16,7 @@ Here, we try to explain how the dashboard can be imported and deployed.
 
 ***    
     
-    II. Web Dashboard JSON model import and visualize KPI widgets    
+    II. USAGE    
 1. With the dashboard project deployed, enter the url : "http://127.0.0.1:8080/dashboard/dashboard.html" in your web browser to view the home page.    
 ![](https://user-images.githubusercontent.com/29372157/27433491-d6526776-5709-11e7-9d09-fb0e9e2c43c8.png)
 
