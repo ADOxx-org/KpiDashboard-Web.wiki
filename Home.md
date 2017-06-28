@@ -4,7 +4,7 @@
 The ADOxx Web Dashboard is a web-based ADOxx component that gives the user the possibility to create a cocKPIt, using Key Performance Indicators and Goals that helps visualize real time values. The user has a set of configurable widgets which makes it possible to customize their visualizations depending on organization’s set goals and objective.
 The dashboard comprises of three main components: the KPI Model, the Web Interface and the DataSource Wrapper.  
 
-In this project the Web Interface and the DataSource Wrapper components are provided (right side of the architecture figure)
+In this project the Web Interface and the DataSource Wrapper components are provided (right side of the architecture figure). Details on the KPI Model (left side of the architecture figure) can be found in the [KpiDashboard-MM project wiki](../../../KpiDashboard-MM/wiki) 
 
 **ARCHITECTURE**
 
