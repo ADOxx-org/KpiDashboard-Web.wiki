@@ -1,5 +1,8 @@
-***    
-    
+Here, we try to explain how the dashboard can be imported and deployed.  
+
+**Requirements**      
+**1**. Eclipse IDE with a web application server installed (e.g. JBoss Tomcat web server) 
+***
     I. Eclipse IDE
 1. Import of the Dashboard war file and create new Dashboard project in eclipse.
     * **_Go to “File” -> Click “Import” -> Locate and select “war file” in the wizard_**    
