@@ -2,7 +2,7 @@ Here, we try to explain how the dashboard can be deployed for testing and used.
 
 **Requirements**      
 **1**. Eclipse IDE with an application server installed (e.g. JBoss Tomcat web server)  
-**2**. Download Dashboard war here: [Web Dashboard](../../KpiDashboard-Web)
+**2**. Download Dashboard war here: [Web Dashboard](../../KpiDashboard-Web/releases)
 ***
     I. Eclipse IDE
 1. Import of the Dashboard war file and create new Dashboard project in eclipse.
